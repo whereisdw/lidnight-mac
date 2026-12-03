@@ -1,12 +1,14 @@
 <p align="center"><img src="icon.png" width="96" alt="Lidnight icon"></p>
 
 <h1 align="center">Lidnight</h1>
-<p align="center"><b>Monitoring for your AI agents and your Mac — every session, approval, limit and resource in one place. Close the lid and the work keeps going.</b><br>
-Claude Code · Codex · Gemini CLI · Ollama · LM Studio and 40+ more · Apple Silicon · macOS 13+</p>
+<p align="center"><b>The Mac menu bar command center for AI coding agents — every session, 429 quota cooldown, cost and Mac resource in one place. Close the lid and the work keeps going.</b><br>
+Claude Code · Codex · Antigravity · Gemini CLI · Kiro · Ollama · LM Studio and 45+ more · Apple Silicon · macOS 13+</p>
 
 <p align="center">
 <a href="https://lidnight.app/en/"><b>Website</b></a> ·
 <a href="https://lidnight.app/download/Lidnight.dmg">Download (free)</a> ·
+<a href="https://lidnight.app/en/team/">Team Control Plane</a> ·
+<a href="https://lidnight.app/en/intel/">AI Agent News</a> ·
 <a href="https://lidnight.app/en/security/">Security</a> ·
 <a href="https://lidnight.app/en/guides/">Guides</a> ·
 <a href="https://github.com/whereisdw/lidnight-mac/issues">Issues</a>
@@ -34,8 +36,10 @@ Lidnight turns lid-closed sleep prevention **on while agents are actually workin
 ## What it does
 
 - **Lid closed, even on battery** — through a small helper that only runs a fixed list of power commands. A watchdog restores sleep settings if the app quits; after a power loss they're restored at the next boot.
-- **Knows when the work is done** — Claude Code and Codex precisely via their hooks; 40+ other tools (Gemini CLI, Aider, Kiro CLI, Ollama, LM Studio…) from process and GPU activity. Sleeps 10 minutes after everything goes quiet.
+- **Knows when the work is done** — Claude Code and Codex precisely via their hooks; Antigravity and Gemini apps via local `~/.gemini` session logs and SQLite state; 45+ other tools (Gemini CLI, Aider, Kiro CLI, Ollama, LM Studio…) from process and GPU activity. Sleeps 10 minutes after everything goes quiet.
 - **Continue after a limit reset** — when Claude Code or Codex stops on a 5-hour or weekly limit, choose per agent whether it picks the task back up after the reset. Claude Code continues on its own after a 5-hour reset and Lidnight keeps the Mac awake until then; when an agent wouldn't continue on its own (weekly limit, long sleep), Lidnight sends a one-line "please continue" via Claude Code's official session messaging or `codex queue`.
+- **Antigravity & Gemini quotas without extra API calls** — reads local `~/.gemini/antigravity*/log/cli-*.log` for active 429 cooldowns (`Resets in ...`) and `~/.gemini/antigravity*/conversations/*.db` (`gen_metadata`) + Gemini CLI `.jsonl` transcripts for today's tokens and API cost estimates. Also available standalone via MIT open-source [`lid-check --team-summary`](https://github.com/whereisdw/lid-check).
+- **AI Agent News (`The Late Edition`)** — curated daily releases, outages, and security advisories across AI coding tools built right into the menu bar, on [lidnight.app/en/intel/](https://lidnight.app/en/intel/), and via RSS at [`feed.xml`](https://lidnight.app/en/intel/feed.xml).
 - **Approve from anywhere** — answer Claude Code permission prompts from a Mac notification, the menu bar, a bunny next to the notch, or your phone (end-to-end encrypted; `rm -rf` / `git push` / `sudo` stay Mac-only).
 - **Heads-ups that save a run** — a ping the moment Codex asks you a question (it may go ahead with its suggested answer if you don't reply), a warning when a usage limit drains fast enough to run out before the reset, and a nudge when finished Claude Code sessions leave processes eating memory (Clean up ends only those).
 - **Safety** — alert at 42 °C, sleep at 45 °C or at a battery floor you set.
@@ -46,10 +50,12 @@ Lidnight turns lid-closed sleep prevention **on while agents are actually workin
 
 <p align="center"><img src="dashboard.png" width="720" alt="Lidnight dashboard overview with status, counts, a timeline and work by project (sample data)"></p>
 
-## Pricing
+## Pricing & Teams
 
 Free with the lid open: AI Auto mode, battery & heat protection, limits, approvals on the Mac.
-Pro (one-time, no subscription) keeps going with the lid closed, including on battery, plus auto-start, phone alerts and approvals, notch approvals and more: $9.99 for 1 Mac · $14.99 for 3. Every download includes a free trial of everything in Pro (5 lid-closed runs or 14 days, whichever comes first), no payment details needed. 14-day refund. Current prices: https://lidnight.app/en/buy/
+Personal Pro (one-time, no subscription) keeps going with the lid closed, including on battery, plus auto-start, phone alerts and approvals, notch approvals and more: $9.99 for 1 Mac · $14.99 for 3. Every download includes a free trial of everything in Pro (5 lid-closed runs or 14 days, whichever comes first), no payment details needed. 14-day refund. Current prices: https://lidnight.app/en/buy/
+
+Engineering teams (5+ seats) can audit spend locally with [`lid-check --team-summary`](https://github.com/whereisdw/lid-check) and apply for the planned **$19/seat/mo Team Control Plane** (zero-code-egress spend caps, centralized approval policy, pooled licensing): https://lidnight.app/en/team/
 
 ## Privacy
 
