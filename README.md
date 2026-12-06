@@ -1,67 +1,69 @@
 <p align="center"><img src="icon.png" width="96" alt="Lidnight icon"></p>
 
 <h1 align="center">Lidnight</h1>
-<p align="center"><b>The Mac menu bar command center for AI coding agents — every session, 429 quota cooldown, cost and Mac resource in one place. Close the lid and the work keeps going.</b><br>
-Claude Code · Codex · Antigravity · Gemini CLI · Kiro · Ollama · LM Studio and 45+ more · Apple Silicon · macOS 13+</p>
+<p align="center"><b>The Mac menu bar app for AI coding agents: keep your MacBook awake with the lid closed while Claude Code, Codex, and local agents work, then let it sleep automatically.</b><br>
+Claude Code · Codex · Antigravity · Gemini CLI · Kiro · Ollama · LM Studio and more · Apple Silicon · macOS 13+ (Intel Macs are not supported)</p>
 
 <p align="center">
-<a href="https://lidnight.app/en/"><b>Website</b></a> ·
-<a href="https://lidnight.app/download/Lidnight.dmg">Download (free)</a> ·
-<a href="https://lidnight.app/en/team/">Team Control Plane</a> ·
-<a href="https://lidnight.app/en/intel/">AI Agent News</a> ·
-<a href="https://lidnight.app/en/security/">Security</a> ·
-<a href="https://lidnight.app/en/guides/">Guides</a> ·
+<a href="https://lidnight.app/en/?from=github"><b>Website</b></a> ·
+<a href="https://lidnight.app/en/buy/?from=github"><b>Pricing</b></a> ·
+<a href="https://lidnight.app/download/Lidnight.dmg">Download DMG</a> ·
+<a href="https://lidnight.app/en/intel/?from=github">AI Agent News</a> ·
+<a href="https://lidnight.app/en/security/?from=github">Security</a> ·
+<a href="https://lidnight.app/en/guides/?from=github">Guides</a> ·
 <a href="https://github.com/whereisdw/lidnight-mac/issues">Issues</a>
 </p>
 
-<p align="center"><a href="https://lidnight.app/en/"><img src="demo.jpg" width="720" alt="30-second demo: close the lid, Claude Code keeps working, approve from your phone, the Mac sleeps when it's done"></a></p>
+<p align="center"><a href="https://lidnight.app/en/?from=github"><img src="demo.jpg" width="720" alt="Lidnight menu bar app: close the lid, agents keep working, approve from your phone, and the Mac sleeps when work finishes"></a></p>
 
 ```bash
 brew install whereisdw/tap/lidnight
 ```
 
-Using Claude Code? The [Lidnight plugin](https://github.com/whereisdw/lidnight-claude-plugin) adds `/lidnight:awake`, `/lidnight:status` and `/lidnight:sleep`:
+Using Claude Code? The [Lidnight plugin](https://github.com/whereisdw/lidnight-claude-plugin) adds `/lidnight:awake`, `/lidnight:status`, and `/lidnight:sleep`:
 
-```text
-/plugin marketplace add whereisdw/lidnight-claude-plugin
-/plugin install lidnight@lidnight
+```bash
+claude plugin install lidnight --marketplace whereisdw/lidnight-claude-plugin
 ```
 
-## Why
+## Catches the three moments overnight runs stop
 
-Close a MacBook with no external display and macOS sleeps — and your Claude Code / Codex run stalls a few minutes in. `caffeinate` only blocks *idle* sleep, and `sudo pmset -a disablesleep 1` works but stays on until you remember to undo it (heat, drained battery, a hot bag).
+Close a MacBook with no external display and macOS sleeps a few minutes in. `caffeinate` only blocks idle sleep, and manual `sudo pmset -a disablesleep 1` stays on until you remember to undo it. Lidnight stays on while agents are actually working, catches the three places unattended runs stall, and sleeps when they finish:
 
-Lidnight turns lid-closed sleep prevention **on while agents are actually working, and off when they're done**.
+- **Closing the lid (even on battery):** keeps your MacBook awake while Claude Code, Codex, Kiro, Gemini CLI, or Antigravity run, sleeps 10 minutes after everything goes quiet, and cuts off at 10% battery or 45 °C (42 °C warning). A watchdog restores sleep settings if the app quits or after a power loss.
+- **Approval waits:** flags every waiting session in the menu bar, Mac notification, or notch, and lets you approve or reply from your phone over AES-GCM (`/remote/`, Pro; destructive commands such as `rm -rf`, `git push`, and `sudo` stay Mac-only).
+- **Limit stops and temporary service errors (Pro, opt-in):** when Claude Code or Codex stops on a 5-hour or weekly usage limit, opt-in per-agent limit resume continues the session once per reset window (logged to `ResumeLedger`, with a Mac and phone alert if sending fails). For Claude Code, opt-in error auto-retry retries temporary server or overload errors (`failed_server_error`, `failed_overloaded`) up to 3 times at 1, 5, and 15 minute intervals over the session socket while skipping auth, billing, or bad-request errors.
 
-## What it does
+## What else is included
 
-- **Lid closed, even on battery** — through a small helper that only runs a fixed list of power commands. A watchdog restores sleep settings if the app quits; after a power loss they're restored at the next boot.
-- **Knows when the work is done** — Claude Code and Codex precisely via their hooks; Antigravity and Gemini apps via local `~/.gemini` session logs and SQLite state; 45+ other tools (Gemini CLI, Aider, Kiro CLI, Ollama, LM Studio…) from process and GPU activity. Sleeps 10 minutes after everything goes quiet.
-- **Continue after a limit reset** — when Claude Code or Codex stops on a 5-hour or weekly limit, choose per agent whether it picks the task back up after the reset. Claude Code continues on its own after a 5-hour reset and Lidnight keeps the Mac awake until then; when an agent wouldn't continue on its own (weekly limit, long sleep), Lidnight sends a one-line "please continue" via Claude Code's official session messaging or `codex queue`.
-- **Antigravity & Gemini quotas without extra API calls** — reads local `~/.gemini/antigravity*/log/cli-*.log` for active 429 cooldowns (`Resets in ...`) and `~/.gemini/antigravity*/conversations/*.db` (`gen_metadata`) + Gemini CLI `.jsonl` transcripts for today's tokens and API cost estimates. Also available standalone via MIT open-source [`lid-check --team-summary`](https://github.com/whereisdw/lid-check).
-- **AI Agent News (`The Late Edition`)** — curated daily releases, outages, and security advisories across AI coding tools built right into the menu bar, on [lidnight.app/en/intel/](https://lidnight.app/en/intel/), and via RSS at [`feed.xml`](https://lidnight.app/en/intel/feed.xml).
-- **Approve from anywhere** — answer Claude Code permission prompts from a Mac notification, the menu bar, a bunny next to the notch, or your phone (end-to-end encrypted; `rm -rf` / `git push` / `sudo` stay Mac-only).
-- **Heads-ups that save a run** — a ping the moment Codex asks you a question (it may go ahead with its suggested answer if you don't reply), a warning when a usage limit drains fast enough to run out before the reset, and a nudge when finished Claude Code sessions leave processes eating memory (Clean up ends only those).
-- **Safety** — alert at 42 °C, sleep at 45 °C or at a battery floor you set.
-- **Limits & usage** — Claude/Codex 5-hour and weekly limits, tokens and estimated cost, a bunny per agent in the menu bar.
-- **Dashboard** (free) — one window for every agent session: a one-line status, a zoomable timeline (1 hour to 30 days) and work by project; a **service map** with each session's CPU, memory, disk I/O and network (child processes included), the Codex runs, MCP servers and sub-agents it started, and lines for messages between sessions such as an orchestrator and its workers (only sender and recipient are read, never the content); monitors with stated rules; AI setup (MCP servers, plugins, skills, hooks, permissions); usage and cost by AI, model and project; Mac resources. ⌘K to find anything. Everything stays on the Mac.
+- **Knows when work is done:** tracks Claude Code and Codex via hooks, Antigravity and Gemini apps via local `~/.gemini` state, and other local coding tools from process and GPU activity.
+- **Limits, usage & wake-up recap:** 5-hour and weekly usage limits, local tokens and estimated cost, a wake-up recap when you open the lid, and Mac CPU, memory, battery temperature, network, and temperature-based SMC fan control.
+- **Dashboard (free with the lid open):** one window for every active session, zoomable timeline (1 hour to 30 days), service map (per-session CPU, memory, disk I/O, network, MCP servers, and sub-agents), AI setup view, usage by AI/model/project, and `⌘K` quick search.
+- **Heads-ups that protect long runs:** alerts when Codex asks a question, when a usage limit is draining faster than its reset pace, or when finished Claude Code sessions leave idle processes eating memory.
+- **AI Agent News (`The Late Edition`):** curated releases, outages, and advisories across AI coding tools in the menu bar, at [lidnight.app/en/intel/](https://lidnight.app/en/intel/?from=github), and via RSS.
 
 <p align="center"><img src="menubar-approval.png" width="380" alt="Menu bar window with a Claude Code approval request"></p>
 
-<p align="center"><img src="dashboard.png" width="720" alt="Lidnight dashboard overview with status, counts, a timeline and work by project (sample data)"></p>
+<p align="center"><img src="dashboard.png" width="720" alt="Lidnight dashboard overview with status, counts, timeline, and work by project"></p>
 
-## Pricing & Teams
+## Pricing & trial
 
-Free with the lid open: AI Auto mode, battery & heat protection, limits, approvals on the Mac.
-Personal Pro (one-time, no subscription) keeps going with the lid closed, including on battery, plus auto-start, phone alerts and approvals, notch approvals and more: $9.99 for 1 Mac · $14.99 for 3. Every download includes a free trial of everything in Pro (5 lid-closed runs or 14 days, whichever comes first), no payment details needed. 14-day refund. Current prices: https://lidnight.app/en/buy/
+- **Free tier (lid open):** open-lid keep-awake, active AI session and Mac resource monitoring, usage limits, local Mac notifications/approvals, and the dashboard. No admin password and no account required.
+- **Pro (one-time license, no subscription):** closed-lid keep-awake on battery with thermal/battery safety cutoffs, phone alerts and encrypted `/remote/` approvals, notch approvals, opt-in limit-reset auto-resume, opt-in Claude Code error auto-retry, and SMC fan control. Closed-lid power and fan control ask for an admin password once to install a removable privileged helper.
+- **Price & refund:** **$9.99 USD** (1 Mac) or **$14.99 USD** (3 Macs, $5.00/Mac), including 1.x updates and a **14-day full refund**.
+- **Trial:** Every download includes a **14 days or 5 closed-lid runs (10+ min)** Pro trial, whichever comes first, with no payment card required.
 
-Engineering teams (5+ seats) can audit spend locally with [`lid-check --team-summary`](https://github.com/whereisdw/lid-check) and apply for the planned **$19/seat/mo Team Control Plane** (zero-code-egress spend caps, centralized approval policy, pooled licensing): https://lidnight.app/en/team/
+Current pricing and checkout: https://lidnight.app/en/buy/?from=github
 
-## Privacy
+## Privacy & security
 
-No account. Your code and conversations never leave the Mac. The app sends only five anonymous daily counts (like "purchase screen opened", no device or ID), and you can turn that off in Settings. Phone status is encrypted on the Mac (AES-GCM) and commands are one-time HMAC signatures — the relay can't read them. Details: https://lidnight.app/en/security/
+No account. Your code, prompts, and conversations never leave your Mac. Phone status is end-to-end encrypted on your Mac (AES-GCM) and remote commands use one-time HMAC signatures so the relay cannot read them. The app sends anonymous daily feature counts (no device ID, no code, no personal data), which can be turned off in Settings.
+
+- Security architecture: https://lidnight.app/en/security/?from=github
+- Privacy policy: https://dawonlabs.com/en/privacy/
 
 ## Support
 
-Bug reports and feature requests: [open an issue](https://github.com/whereisdw/lidnight-mac/issues) or email support@dawonlabs.com.
-This repository hosts the README and issue tracker; Lidnight itself is a closed-source, notarized app from Dawon Labs.
+Bug reports and feature requests: [open an issue](https://github.com/whereisdw/lidnight-mac/issues) or email `support@dawonlabs.com`.
+
+This repository hosts the public README, releases, and issue tracker. Lidnight itself is a closed-source, Apple-notarized macOS app from Dawon Labs.
