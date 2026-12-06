@@ -26,6 +26,27 @@ Using Claude Code? The [Lidnight plugin](https://github.com/whereisdw/lidnight-c
 claude plugin install lidnight --marketplace whereisdw/lidnight-claude-plugin
 ```
 
+## Three Moments Overnight Runs Stop (Real v1.11.90 UI)
+
+### 1. Close the lid, even on battery
+Lidnight keeps Claude Code, Codex, Kiro, Gemini CLI, and Antigravity running with the lid closed, sleeps 10 minutes after work ends, and enforces 10% battery and 42°C/45°C thermal cutoffs.
+
+![Lidnight v1.11.90 closed-lid awake menu bar and Power & protection settings](./assets/card-1-lid-closed.png)
+
+### 2. Approval waits and encrypted phone approval
+Blocked sessions surface in the menu bar, macOS notification, and notch. Approve or queue the next instruction in a mobile browser over AES-GCM `/remote/` (destructive commands stay Mac-only).
+
+![Lidnight v1.11.90 menu bar approval card and encrypted mobile /remote/ screen](./assets/card-2-approval-remote.png)
+
+### 3. Limit-reset auto-resume and temporary error auto-retry
+Opt in per agent to continue once per 5-hour or weekly reset (with Mac and phone alert if sending fails), and opt in to auto-retry temporary Claude Code server or overload errors.
+
+![Lidnight v1.11.90 Settings AI setup Behavior panel for limit-reset resume and service error retry](./assets/card-3-limit-resume-retry.png)
+
+- Download & details: [lidnight.app](https://lidnight.app/en/?from=github)
+- Install via Homebrew: `brew install --cask whereisdw/tap/lidnight`
+- Trial: 14 days or 5 closed-lid runs (10+ min). Pro: $9.99 USD (1 Mac) or $14.99 USD (3 Macs) one-time plus tax, 14-day full refund.
+
 ## Catches the three moments overnight runs stop
 
 Close a MacBook with no external display and macOS sleeps a few minutes in. `caffeinate` only blocks idle sleep, and manual `sudo pmset -a disablesleep 1` stays on until you remember to undo it. Lidnight stays on while agents are actually working, catches the three places unattended runs stall, and sleeps when they finish:
