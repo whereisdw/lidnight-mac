@@ -53,7 +53,7 @@ Close a MacBook with no external display and macOS sleeps a few minutes in. `caf
 
 - **Closing the lid (even on battery):** keeps your MacBook awake while Claude Code, Codex, Kiro, Gemini CLI, or Antigravity run, sleeps 10 minutes after everything goes quiet, and cuts off at 10% battery or 45 °C (42 °C warning). A watchdog restores sleep settings if the app quits or after a power loss.
 - **Approval waits:** flags every waiting session in the menu bar, Mac notification, or notch, and lets you approve or reply from your phone over AES-GCM (`/remote/`, Pro; destructive commands such as `rm -rf`, `git push`, and `sudo` stay Mac-only).
-- **Limit stops and temporary service errors (Pro, opt-in):** when Claude Code or Codex stops on a 5-hour or weekly usage limit, opt-in per-agent limit resume continues the session once per reset window (logged to `ResumeLedger`, with a Mac and phone alert if sending fails). For Claude Code, opt-in error auto-retry retries temporary server or overload errors (`failed_server_error`, `failed_overloaded`) up to 3 times at 1, 5, and 15 minute intervals over the session socket while skipping auth, billing, or bad-request errors.
+- **Limit stops and temporary service errors (Pro, opt-in):** when Claude Code or Codex stops on a 5-hour or weekly usage limit, opt-in per-agent limit resume continues the session once per reset window (with a Mac and phone alert if sending fails). For Claude Code, opt-in error auto-retry retries temporary server or overload errors (`failed_server_error`, `failed_overloaded`) up to 3 times at 1, 5, and 15 minute intervals over the session socket while skipping auth, billing, or bad-request errors.
 
 ## What else is included
 
